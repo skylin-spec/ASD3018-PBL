@@ -192,9 +192,11 @@ title: "Gastric Ulcer 胃潰瘍",
 
 drugHeader: "💊 Drug to help: Omeprazole (Proton Pump Inhibitor / PPI)",
 
-patho: "Gastric ulcer is an inflammatory defect of the gastric mucosa that extends deep into the muscular layer, belonging to peptic ulcers. It is caused by an imbalance between aggressive factors and the gastric mucosal defense mechanism—most commonly Helicobacter pylori infection and long-term use of non-steroidal anti-inflammatory drugs (NSAIDs). Typical symptoms include upper abdominal pain after meals, with less common pain on an empty stomach, alongside abdominal distension, acid reflux, belching, nausea, and decreased appetite. Complications such as bleeding and perforation may occur, and warning symptoms such as black stool, hematemesis, persistent abdominal pain, and unexplained weight loss require prompt medical attention. / 胃潰瘍屬於消化性潰瘍，是延伸至肌層的胃黏膜發炎缺損，源於攻擊因子與胃黏膜防禦機制失衡（最常見為幽門螺旋桿菌感染及長期使用非類固醇消炎止痛藥 NSAIDs）。常見餐後上腹痛（空腹痛較少），伴隨腹脹、胃酸倒流、打嗝、噁心及食慾下降；若出現出血或穿孔，或有黑便、吐血、持續腹痛及不明原因體重減輕等警號，須盡快求醫。",
+patho: "Gastric ulcer is a deep inflammatory sore in the stomach lining, usually triggered by H. pylori bacteria or frequent NSAID painkillers. It causes post-meal upper stomach pain, bloating, and reflux, and can lead to serious bleeding or perforation if untreated.
+/ 胃潰瘍是胃黏膜的深層發炎缺損，多由幽門螺旋桿菌或長期服用 NSAIDs 引起。患者常出現餐後上腹痛、腹脹及胃酸倒流，嚴重時可致胃出血或穿孔。",
 
-med: "Omeprazole is a proton pump inhibitor (PPI) that acts on the proton pump (H+/K+-ATPase) at the apical surface of parietal cells, pumping H+ into the gastric lumen and thereby blocking the secretion of hydrochloric acid (HCl). Because HCl is acidic with a low pH, excessive secretion damages the gastric mucosa and irritates gastric muscles, leading to gastric ulcers. After administration, omeprazole is absorbed in the small intestine; once absorbed, it travels to the gastric compartment and blocks the hydrogen ions that enable gastric cells to secrete excess HCl. / Omeprazole 屬於質子泵抑制劑（PPI），經小腸吸收後到達胃部，作用於壁細胞頂端的質子泵（H+/K+-ATPase），阻止氫離子（H+）泵入胃腔及過量鹽酸（HCl）分泌；由於過量低 pH 胃酸會損傷胃黏膜並刺激胃部肌肉，阻斷多餘氫離子有助減輕刺激並恢復正常功能。",
+med: "Omeprazole blocks proton pumps in stomach cells to stop excess stomach acid (HCl) production. Reducing acid levels prevents further mucosal damage and helps the ulcer heal.
+/ Omeprazole 透過阻斷胃壁細胞的質子泵來減少過量胃酸分泌，從而減輕胃黏膜損傷並幫助潰瘍癒合。",
 
 usage: [
 
