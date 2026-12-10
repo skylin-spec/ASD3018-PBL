@@ -1,833 +1,1557 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-  <title>Digest Lab | Fun Gut Health &amp; Digestion Explorer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="main.css" />
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<title>Digest Lab | Fun Gut Health &amp; Digestion Explorer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="main.css" />
+
+<link rel="apple-touch-icon" sizes="180x180" href="./ASSET/apple-touch-icon.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="./ASSET/favicon-32x32.png">
+
+<link rel="icon" type="image/png" sizes="16x16" href="./ASSET/favicon-16x16.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="shortcut icon" href="./ASSET/favicon-32x32.png" type="image/x-icon" />
+
 </head>
+
 <body class="antialiased selection:bg-yellow-300 selection:text-zinc-900">
 
-  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
-  <nav class="sticky top-0 z-50 bg-[#fbf9f5]/95 backdrop-blur-md border-b-[2.5px] border-zinc-900 px-4 sm:px-8 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-yellow-300 border-[2.5px] border-zinc-900 shadow-[3px_3px_0px_#18181b] flex items-center justify-center text-xl group-hover:rotate-6 transition-transform">
-          🧪
-        </div>
-        <div>
-          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 block leading-none">
-            Digest Lab
-          </span>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
-            消化實驗室 • Gut Health
-          </span>
-        </div>
-      </a>
 
-      <!-- Navigation Links (No Search Bar!) -->
-      <div class="flex items-center flex-wrap gap-1.5 sm:gap-3">
-        <a href="#home" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-yellow-300 border-2 border-transparent hover:border-zinc-900 transition-all">
-          Home
-        </a>
-        <a href="#about" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-emerald-200 border-2 border-transparent hover:border-zinc-900 transition-all">
-          About
-        </a>
-        <a href="#organ-explorer" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-sky-200 border-2 border-transparent hover:border-zinc-900 transition-all">
-          How It Works
-        </a>
 
-        <!-- Disease Dropdown -->
-        <div class="relative dropdown-group" id="disease-dropdown">
-          <button
-            type="button"
-            onclick="toggleDiseaseDropdown()"
-            class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base bg-rose-200 border-[2px] border-zinc-900 shadow-[2px_2px_0px_#18181b] hover:bg-rose-300 flex items-center gap-1.5 transition-all"
-            aria-expanded="false"
-          >
-            <span>Disease</span>
-            <span class="text-xs">▾</span>
-          </button>
+<!-- ==================== 1. STICKY TOP HEADER (NAV + YELLOW TICKER FROZEN TOGETHER) ==================== -->
 
-          <!-- Dropdown Items -->
-          <!-- Replace w-68 right-0 with responsive width & positioning -->
-<div class="dropdown-menu fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 mt-2 sm:w-72 bg-white border-[2.5px] border-zinc-900 shadow-[6px_6px_0px_#18181b] rounded-2xl p-2 z-50">
+<div id="sticky-top-header">
+
+<nav class="relative z-30 bg-[#fbf9f5] border-b-[2.5px] border-zinc-900 px-4 sm:px-8 py-3">
+
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+
+<!-- Brand Logo -->
+
+<a href="#home" class="flex items-center gap-2.5 group">
+
+<div class="w-10 h-10 rounded-xl bg-yellow-300 border-[2.5px] border-zinc-900 shadow-[3px_3px_0px_#18181b] flex items-center justify-center overflow-hidden group-hover:rotate-6 transition-transform">
+
+<img src="./ASSET/apple-touch-icon.png" alt="Digest Lab icon" class="w-full h-full object-cover" />
+
+</div>
+
+<div>
+
+<span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 block leading-none">
+
+Digest Lab
+
+</span>
+
+<span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+
+消化實驗室 • Gut Health
+
+</span>
+
+</div>
+
+</a>
+
+
+
+<!-- Navigation Links -->
+        <div class="flex items-center flex-wrap gap-1.5 sm:gap-3">
+          <a href="main.html#home" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-yellow-300 border-2 border-transparent hover:border-zinc-900 transition-all">
+            Home
+          </a>
+          <a href="about.html" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-emerald-200 border-2 border-transparent hover:border-zinc-900 transition-all">
+            About
+          </a>
+          <a href="main.html#organ-explorer" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-sky-200 border-2 border-transparent hover:border-zinc-900 transition-all">
+            How It Works
+          </a>
+
+          <!-- Disease Dropdown -->
+          <div class="relative dropdown-group" id="disease-dropdown">
             <button
               type="button"
-              onclick="openDiseaseModal('disease1')"
-              class="w-full text-left p-2.5 rounded-xl hover:bg-amber-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
+              onclick="toggleDiseaseDropdown()"
+              class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base bg-rose-200 border-[2px] border-zinc-900 shadow-[2px_2px_0px_#18181b] hover:bg-rose-300 flex items-center gap-1.5 transition-all"
+              aria-expanded="false"
             >
-              <span class="text-xl mt-0.5">🔥</span>
-              <div>
-                <div class="font-display font-bold text-sm text-zinc-900">Disease 1: GERD (胃酸倒流)</div>
-                <div class="text-xs text-zinc-600">Acid reflux &amp; medications</div>
-              </div>
+              <span>Disease</span>
+              <span class="text-xs">▾</span>
             </button>
-            <div class="my-1 border-t border-zinc-200"></div>
-            <button
-              type="button"
-              onclick="openDiseaseModal('disease2')"
-              class="w-full text-left p-2.5 rounded-xl hover:bg-emerald-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
-            >
-              <span class="text-xl mt-0.5">🪨</span>
-              <div>
-                <div class="font-display font-bold text-sm text-zinc-900">Disease 2: Gallstones (膽結石)</div>
-                <div class="text-xs text-zinc-600">Bile flow &amp; fat digestion</div>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
 
-  <!-- ==================== YELLOW SCROLLING FUN-FACT TICKER ==================== -->
-  <div class="ticker-wrap" aria-label="Digestive system fun facts">
-    <div class="ticker-track font-bold text-xs sm:text-sm tracking-wide uppercase text-zinc-900">
-      <div class="flex items-center gap-8 px-4">
-        <span>★ YOUR SMALL INTESTINE IS ABOUT 6 METERS LONG — LONGER THAN A MINIBUS! • 小腸長度約有6米，比小巴還要長！</span>
-        <span>★ STOMACH ACID IS STRONG ENOUGH TO DISSOLVE ZINC, YET MUCUS PROTECTS YOUR STOMACH WALL! • 胃酸強大卻不會消化自己！</span>
-        <span>★ YOU PRODUCE ABOUT 1 TO 1.5 LITERS OF SALIVA EVERY SINGLE DAY! • 你每天製造約 1 至 1.5 公升口水！</span>
-        <span>★ FOOD TAKES ONLY 7 SECONDS TO TRAVEL DOWN YOUR ESOPHAGUS! • 食物只需 7 秒就能通過食道進入胃部！</span>
-      </div>
-      <!-- Duplicate for seamless infinite loop -->
-      <div class="flex items-center gap-8 px-4" aria-hidden="true">
-        <span>★ YOUR SMALL INTESTINE IS ABOUT 6 METERS LONG — LONGER THAN A MINIBUS! • 小腸長度約有6米，比小巴還要長！</span>
-        <span>★ STOMACH ACID IS STRONG ENOUGH TO DISSOLVE ZINC, YET MUCUS PROTECTS YOUR STOMACH WALL! • 胃酸強大卻不會消化自己！</span>
-        <span>★ YOU PRODUCE ABOUT 1 TO 1.5 LITERS OF SALIVA EVERY SINGLE DAY! • 你每天製造約 1 至 1.5 公升口水！</span>
-        <span>★ FOOD TAKES ONLY 7 SECONDS TO TRAVEL DOWN YOUR ESOPHAGUS! • 食物只需 7 秒就能通過食道進入胃部！</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 2. HERO SECTION (SHORT INTRO) ==================== -->
-  <header id="home" class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 pb-8">
-    <div class="brutal-card bg-gradient-to-br from-amber-100 via-rose-50 to-sky-100 p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
-      <!-- Decorative Cute Stickers -->
-      <div class="hidden sm:flex absolute top-5 left-6 w-12 h-12 rounded-2xl bg-yellow-300 border-2 border-zinc-900 rotate-[-10deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
-        🍎
-      </div>
-      <div class="hidden sm:flex absolute bottom-5 right-6 w-12 h-12 rounded-2xl bg-emerald-300 border-2 border-zinc-900 rotate-[12deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
-        🥦
-      </div>
-
-      <span class="inline-block bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-4 py-1 text-xs sm:text-sm font-bold text-zinc-900 mb-4">
-        🧬 ASD3018 Human Physiology • Community Gut Health Lab
-      </span>
-
-      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-zinc-900 leading-tight mb-4">
-        Digest Lab: Explore Your Inner Food Factory!
-      </h1>
-
-      <p class="max-w-2xl mx-auto text-base sm:text-lg text-zinc-700 font-medium leading-relaxed mb-7">
-        Every bite you take goes on an amazing adventure! Discover how your cute hard-working organs turn daily meals into energy, and learn how to keep your tummy happy and healthy.
-
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="#organ-explorer" class="brutal-btn bg-yellow-300 hover:bg-yellow-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2">
-          <span>🫧 Explore Cute Organs</span>
-          <span>↓</span>
-        </a>
-        <a href="#food-road" class="brutal-btn bg-emerald-300 hover:bg-emerald-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2">
-          <span>🍔 Check Out Road of the Food</span>
-          <span>↓</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 3. MIDDLE SECTION: ORGAN BUBBLE EXPLORER ==================== -->
-  <section id="organ-explorer" class="max-w-6xl mx-auto px-4 sm:px-8 py-8">
-    <div class="text-center mb-6">
-      <span class="inline-block bg-sky-200 border-2 border-zinc-900 rounded-full px-3.5 py-0.5 text-xs font-bold uppercase tracking-wider mb-2">
-        Interactive Body Map 
-      </span>
-      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900">
-        Meet Your Digestive Squad! 
-      </h2>
-      <p class="text-zinc-600 text-sm sm:text-base mt-1">
-        Tap any organ bubble around the body to see how it works inside you! / 試試點擊周圍的器官泡泡！
-      </p>
-    </div>
-
-    <!-- Main Interactive Stage Container (Covered by Summary Card when an Organ is Clicked) -->
-    <div class="brutal-card bg-white p-4 sm:p-8 relative overflow-hidden min-h-[480px] lg:min-h-[540px] flex flex-col justify-center">
-
-      <!-- === VIEW A: CENTRAL CUTE DIGESTIVE SYSTEM + SURROUNDING ORGAN BUBBLES === -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-
-        <!-- Left Column Bubbles (3 Organs) -->
-        <div class="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1">
-          <!-- Bubble 1: Mouth -->
-          <button type="button" onclick="openOrganDetail('mouth')" class="organ-bubble bg-rose-100 p-3.5 flex items-center gap-3.5 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <!-- Cute Mouth SVG -->
-              <svg viewBox="0 0 64 64" class="w-12 h-12">
-                <ellipse cx="32" cy="34" rx="22" ry="16" fill="#fb7185" stroke="#18181b" stroke-width="3"/>
-                <path d="M16 32 Q32 46 48 32" fill="#be123c"/>
-                <rect x="23" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
-                <rect x="30" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
-                <rect x="37" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
-                <ellipse cx="32" cy="41" rx="9" ry="5" fill="#fda4af"/>
-                <circle cx="14" cy="24" r="3" fill="#fde047"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-lg text-zinc-900 leading-tight">Mouth &amp; Saliva</div>
-              <div class="font-bold text-sm text-rose-700">口腔與唾液腺</div>
-
-            </div>
-          </button>
-
-          <!-- Bubble 2: Esophagus -->
-          <button type="button" onclick="openOrganDetail('esophagus')" class="organ-bubble bg-amber-100 p-3.5 flex items-center gap-3.5 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <!-- Cute Esophagus SVG -->
-              <svg viewBox="0 0 64 64" class="w-12 h-12">
-                <path d="M26 10 C26 24, 38 38, 34 54" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
-                <path d="M26 10 C26 24, 38 38, 34 54" fill="none" stroke="#fdba74" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 6"/>
-                <circle cx="28" cy="26" r="2.2" fill="#18181b"/>
-                <circle cx="35" cy="27" r="2.2" fill="#18181b"/>
-                <path d="M29 31 Q32 34 34 31" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-lg text-zinc-900 leading-tight">Esophagus</div>
-              <div class="font-bold text-sm text-amber-800">食道 (食物滑梯)</div>
-
-            </div>
-          </button>
-
-          <!-- Bubble 3: Stomach -->
-          <button type="button" onclick="openOrganDetail('stomach')" class="organ-bubble bg-pink-200 p-3.5 flex items-center gap-3.5 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <!-- Cute Stomach SVG -->
-              <svg viewBox="0 0 64 64" class="w-12 h-12">
-                <path d="M26 12 C44 10, 54 28, 46 44 C38 56, 16 52, 16 38 C16 30, 24 26, 26 12 Z" fill="#f472b6" stroke="#18181b" stroke-width="3"/>
-                <circle cx="29" cy="34" r="2.5" fill="#18181b"/>
-                <circle cx="39" cy="34" r="2.5" fill="#18181b"/>
-                <path d="M31 39 Q34 43 37 39" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="25" cy="37" r="2.5" fill="#fecdd3"/>
-                <circle cx="43" cy="37" r="2.5" fill="#fecdd3"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-lg text-zinc-900 leading-tight">Stomach</div>
-              <div class="font-bold text-sm text-pink-800">胃部 (胃酸攪拌機)</div>
-            </div>
-          </button>
-        </div>
-
-        <!-- Centerpiece: Big Kawaii Illustrated Digestive System -->
-        <div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
-          <div class="relative bg-gradient-to-b from-sky-100 to-emerald-50 border-[2.5px] border-zinc-900 rounded-[28px] p-4 w-full max-w-[310px] shadow-[4px_4px_0px_#18181b]">
-            <div class="text-center mb-1">
-              <span class="bg-yellow-300 border border-zinc-900 rounded-full px-3 py-0.5 text-xs font-bold">
-                ✨ Cute Body Map 可愛消化圖 ✨
-              </span>
-            </div>
-
-            <svg viewBox="0 0 260 340" class="w-full h-auto drop-shadow-sm" aria-label="Cute illustrated digestive system">
-              <!-- Chibi Cute Body Silhouette -->
-              <path d="M92,38 C92,14 168,14 168,38 C168,58 156,70 156,82 L204,104 C214,108 216,122 208,132 L182,162 L182,272 C182,286 170,296 156,296 L152,324 L134,324 L130,296 L126,324 L108,324 L104,296 C90,296 78,286 78,272 L78,162 L52,132 C44,122 46,108 56,104 L104,82 C104,70 92,58 92,38 Z"
-                    fill="#ffedd5" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
-
-              <!-- Cute Eyes & Blush on Face -->
-              <circle cx="114" cy="36" r="3" fill="#18181b"/>
-              <circle cx="146" cy="36" r="3" fill="#18181b"/>
-              <ellipse cx="106" cy="42" rx="4.5" ry="2.5" fill="#fda4af"/>
-              <ellipse cx="154" cy="42" rx="4.5" ry="2.5" fill="#fda4af"/>
-
-              <!-- Mouth (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('mouth')">
-                <ellipse cx="130" cy="47" rx="12" ry="8" fill="#fb7185" stroke="#18181b" stroke-width="2.5"/>
-                <path d="M123 48 Q130 53 137 48" fill="#fda4af"/>
-              </g>
-
-              <!-- Esophagus (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('esophagus')">
-                <path d="M130,55 L130,126" stroke="#fdba74" stroke-width="11" stroke-linecap="round"/>
-                <path d="M130,55 L130,126" stroke="#18181b" stroke-width="11" stroke-linecap="round" opacity="0.15"/>
-                <line x1="130" y1="56" x2="130" y2="124" stroke="#fb923c" stroke-width="7" stroke-linecap="round"/>
-              </g>
-
-              <!-- Liver & Gallbladder (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('liver')">
-                <path d="M88,128 Q122,116 134,136 Q112,156 86,144 Z" fill="#c2410c" stroke="#18181b" stroke-width="2.5"/>
-                <!-- Cute mini face on Liver -->
-                <circle cx="102" cy="135" r="1.8" fill="#fff"/>
-                <circle cx="111" cy="135" r="1.8" fill="#fff"/>
-                <!-- Gallbladder green pear -->
-                <circle cx="116" cy="147" r="6" fill="#4ade80" stroke="#18181b" stroke-width="2"/>
-              </g>
-
-              <!-- Stomach (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('stomach')">
-                <path d="M130,124 C158,122 168,154 144,168 C126,176 114,156 130,124 Z"
-                      fill="#f472b6" stroke="#18181b" stroke-width="2.5"/>
-                <!-- Cute face on Stomach -->
-                <circle cx="139" cy="146" r="2" fill="#18181b"/>
-                <circle cx="149" cy="146" r="2" fill="#18181b"/>
-                <path d="M142 151 Q144 154 146 151" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
-
-              <!-- Pancreas (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('pancreas')">
-                <path d="M114,173 Q136,166 154,175 Q138,184 114,178 Z" fill="#fde047" stroke="#18181b" stroke-width="2.2"/>
-              </g>
-
-              <!-- Large Intestine Frame (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('large_intestine')">
-                <path d="M94,256 L94,192 L166,192 L166,258 L130,276"
-                      fill="none" stroke="#18181b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
-                <path d="M94,256 L94,192 L166,192 L166,258 L130,276"
-                      fill="none" stroke="#fb923c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-              </g>
-
-              <!-- Small Intestine Coils (Clickable) -->
-              <g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('small_intestine')">
-                <path d="M110,208 Q150,208 130,222 Q110,236 150,236 Q130,250 112,250"
-                      fill="none" stroke="#18181b" stroke-width="12" stroke-linecap="round"/>
-                <path d="M110,208 Q150,208 130,222 Q110,236 150,236 Q130,250 112,250"
-                      fill="none" stroke="#fda4af" stroke-width="8" stroke-linecap="round"/>
-                <!-- Cute face on Small Intestine -->
-                <circle cx="125" cy="222" r="1.8" fill="#18181b"/>
-                <circle cx="135" cy="222" r="1.8" fill="#18181b"/>
-              </g>
-
-              <!-- Sparkles -->
-              <text x="64" y="88" font-size="14">✨</text>
-              <text x="182" y="88" font-size="14">✨</text>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Right Column Bubbles (4 Organs) -->
-        <div class="lg:col-span-4 flex flex-col gap-3.5 order-3">
-          <!-- Bubble 4: Liver & Gallbladder -->
-          <button type="button" onclick="openOrganDetail('liver')" class="organ-bubble bg-orange-100 p-3 flex items-center gap-3.5 text-left">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 64 64" class="w-11 h-11">
-                <path d="M10 34 Q24 14 54 22 Q48 44 16 46 Q8 42 10 34 Z" fill="#ea580c" stroke="#18181b" stroke-width="3"/>
-                <circle cx="42" cy="44" r="7" fill="#4ade80" stroke="#18181b" stroke-width="2.5"/>
-                <circle cx="24" cy="30" r="2.2" fill="#fff"/>
-                <circle cx="33" cy="30" r="2.2" fill="#fff"/>
-                <path d="M26 35 Q28.5 38 31 35" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Liver &amp; Gallbladder</div>
-              <div class="font-bold text-xs sm:text-sm text-orange-800">肝臟與膽囊 (膽汁工廠)</div>
-            </div>
-          </button>
-
-          <!-- Bubble 5: Pancreas -->
-          <button type="button" onclick="openOrganDetail('pancreas')" class="organ-bubble bg-yellow-100 p-3 flex items-center gap-3.5 text-left">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 64 64" class="w-11 h-11">
-                <path d="M10 38 Q26 22 54 28 Q46 46 14 44 Z" fill="#facc15" stroke="#18181b" stroke-width="3"/>
-                <circle cx="28" cy="34" r="2.2" fill="#18181b"/>
-                <circle cx="37" cy="34" r="2.2" fill="#18181b"/>
-                <path d="M30 39 Q32.5 42 35 39" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Pancreas</div>
-              <div class="font-bold text-xs sm:text-sm text-yellow-800">胰臟 (消化酵素專家)</div>
-            </div>
-          </button>
-
-          <!-- Bubble 6: Small Intestine -->
-          <button type="button" onclick="openOrganDetail('small_intestine')" class="organ-bubble bg-purple-100 p-3 flex items-center gap-3.5 text-left">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 64 64" class="w-11 h-11">
-                <path d="M16 20 Q48 20 32 32 Q16 44 48 44" fill="none" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
-                <path d="M16 20 Q48 20 32 32 Q16 44 48 44" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/>
-                <circle cx="28" cy="31" r="2" fill="#18181b"/>
-                <circle cx="36" cy="31" r="2" fill="#18181b"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Small Intestine</div>
-              <div class="font-bold text-xs sm:text-sm text-purple-800">小腸 (營養吸收站)</div>
-            </div>
-          </button>
-
-          <!-- Bubble 7: Large Intestine -->
-          <button type="button" onclick="openOrganDetail('large_intestine')" class="organ-bubble bg-emerald-100 p-3 flex items-center gap-3.5 text-left">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 64 64" class="w-11 h-11">
-                <path d="M16 48 L16 18 L48 18 L48 48 L32 54" fill="none" stroke="#18181b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M16 48 L16 18 L48 18 L48 48 L32 54" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="28" cy="18" r="2" fill="#18181b"/>
-                <circle cx="36" cy="18" r="2" fill="#18181b"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Large Intestine</div>
-              <div class="font-bold text-xs sm:text-sm text-emerald-800">大腸 (水分回收站)</div>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <!-- === VIEW B: FULL-STAGE SUMMARY OVERLAY WHEN AN ORGAN BUBBLE IS CLICKED === -->
-      <div
-  id="organ-detail-overlay"
-  class="hidden-overlay fixed sm:absolute inset-0 z-50 sm:z-30 bg-amber-50 p-5 sm:p-10 flex flex-col justify-between overflow-y-auto"
-  role="dialog"
-  aria-modal="true"
->
-        <div class="max-w-4xl mx-auto w-full my-auto">
-          <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-10">
-            <!-- Big Cute Organ Picture -->
-            <div id="detail-organ-art" class="w-40 h-40 sm:w-52 sm:h-52 rounded-[32px] bg-white border-[3px] border-zinc-900 shadow-[6px_6px_0px_#18181b] flex items-center justify-center shrink-0 p-4">
-              <!-- Populated dynamically by JS -->
-            </div>
-
-            <!-- Organ Summary & Interesting Facts -->
-            <div class="flex-1 text-center md:text-left">
-              <span id="detail-organ-tag" class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-2">
-                Digestive Organ Spotlight
-              </span>
-              <h3 id="detail-organ-title" class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 mb-1">
-                Stomach
-              </h3>
-              <p id="detail-organ-zh-title" class="font-bold text-lg sm:text-xl text-rose-600 mb-4">
-                胃部 • 食物攪拌機
-              </p>
-
-              <div class="bg-white border-[2.5px] border-zinc-900 rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#18181b] space-y-3 text-left">
+            <!-- Dropdown Items -->
+            <div class="dropdown-menu fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 mt-2 sm:w-72 bg-white border-[2.5px] border-zinc-900 shadow-[6px_6px_0px_#18181b] rounded-2xl p-2">
+              <a
+                href="gu.html"
+                class="w-full text-left p-2.5 rounded-xl hover:bg-amber-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
+              >
+                <span class="text-xl mt-0.5">🔥</span>
                 <div>
-                  <h4 class="font-display font-bold text-sm uppercase tracking-wider text-zinc-500">
-                    ⚙️ How It Works in Your Body / 運作原理
-                  </h4>
-                  <p id="detail-organ-desc-en" class="text-zinc-800 font-medium text-sm sm:text-base mt-1"></p>
-                  <p id="detail-organ-desc-zh" class="text-zinc-600 font-medium text-sm mt-1"></p>
+                  <div class="font-display font-bold text-sm text-zinc-900">Gastric Ulcer 胃潰瘍</div>
+                  <div class="text-xs text-zinc-600">Stomach • Drug: Omeprazole</div>
                 </div>
-
-                <div class="pt-2 border-t-2 border-dashed border-zinc-200">
-                  <h4 class="font-display font-bold text-sm uppercase tracking-wider text-emerald-700">
-                    💡 Health Tip &amp; Fun Fact / 護腸小貼士
-                  </h4>
-                  <p id="detail-organ-tip" class="text-zinc-800 font-semibold text-sm mt-1"></p>
+              </a>
+              <div class="my-1 border-t border-zinc-200"></div>
+              <a
+                href="uc.html"
+                class="w-full text-left p-2.5 rounded-xl hover:bg-emerald-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
+              >
+                <span class="text-xl mt-0.5">🩺</span>
+                <div>
+                  <div class="font-display font-bold text-sm text-zinc-900">Ulcerative Colitis 潰瘍性結腸炎</div>
+                  <div class="text-xs text-zinc-600">Large Intestine • Drug: Mesalazine</div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
-
-        <!-- Bottom-Right Prominent Back Button -->
-        <div class="flex justify-end mt-6 pt-2">
-          <button
-            type="button"
-            onclick="closeOrganDetail()"
-            class="brutal-btn bg-yellow-300 hover:bg-yellow-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2"
-          >
-            <span>← Back to Organs</span>
-            <span class="text-sm font-bold">返回器官總覽</span>
-          </button>
-        </div>
       </div>
+    </nav>
 
-    </div>
-  </section>
 
-<!-- ==================== DEDICATED DISEASES SECTION ==================== -->
-<section id="diseases-section" class="max-w-6xl mx-auto px-4 sm:px-8 py-12">
-  <div class="brutal-card bg-white p-6 sm:p-10">
-    <!-- Section Header -->
-    <div class="text-center mb-8">
-      <span class="inline-block bg-rose-200 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
-        Clinical Spotlight
-      </span>
-      <h2 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900">
-        Diseases !!
-      </h2>
-      <p class="text-zinc-700 font-semibold text-base sm:text-xl mt-1.5">
-        Digestive system related diseases
-        <span class="block text-sm sm:text-base text-zinc-500 font-medium mt-0.5">
-          消化系統相關疾病與藥物治療
-        </span>
-      </p>
-    </div>
 
-    <!-- Two Disease Cards (Click to open detail page) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Card 1: Gastric Ulcer -> Omeprazole -->
-      <a
-        href="disease-detail.html?disease=gastric-ulcer"
-        class="disease-photo-card brutal-card brutal-card-hover bg-rose-50/80 overflow-hidden flex flex-col justify-between group"
-      >
-        <div>
-          <div class="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2.5px] border-zinc-900 bg-zinc-200">
-            <img
-              src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=85"
-              alt="Gastric Ulcer and Omeprazole"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <span class="absolute top-3.5 left-3.5 bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-3.5 py-1 text-xs font-bold text-zinc-900">
-              Disease 01 • Stomach
-            </span>
-          </div>
+<!-- ==================== YELLOW SCROLLING FUN-FACT TICKER ==================== -->
 
-          <div class="p-6 pb-4">
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-1">
-              Gastric Ulcer 胃潰瘍
-            </h3>
-            <p class="text-sm sm:text-base font-bold text-rose-700">
-              Drug to help: Omeprazole
-            </p>
-          </div>
-        </div>
+<div class="ticker-wrap relative z-10" aria-label="Digestive system fun facts">
 
-        <div class="px-6 pb-6 pt-2">
-          <span class="brutal-btn bg-rose-200 group-hover:bg-rose-300 text-zinc-900 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2">
-            <span>View Details</span>
-            <span>→</span>
-          </span>
-        </div>
-      </a>
+<div class="ticker-track font-bold text-xs sm:text-sm tracking-wide uppercase text-zinc-900">
 
-      <!-- Card 2: Ulcerative Colitis -> Mesalazine -->
-      <a
-        href="disease-detail.html?disease=ulcerative-colitis"
-        class="disease-photo-card brutal-card brutal-card-hover bg-emerald-50/80 overflow-hidden flex flex-col justify-between group"
-      >
-        <div>
-          <div class="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2.5px] border-zinc-900 bg-zinc-200">
-            <img
-              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=85"
-              alt="Ulcerative Colitis and Mesalazine"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <span class="absolute top-3.5 left-3.5 bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-3.5 py-1 text-xs font-bold text-zinc-900">
-              Disease 02 • Large Intestine
-            </span>
-          </div>
+<div class="flex items-center gap-8 px-4">
 
-          <div class="p-6 pb-4">
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-1">
-              Ulcerative Colitis 潰瘍性結腸炎
-            </h3>
-            <p class="text-sm sm:text-base font-bold text-emerald-800">
-              Drug to help: Mesalazine
-            </p>
-          </div>
-        </div>
+<span>★ YOUR SMALL INTESTINE IS ABOUT 6 METERS LONG — LONGER THAN A MINIBUS! • 小腸長度約有6米，比小巴還要長！</span>
 
-        <div class="px-6 pb-6 pt-2">
-          <span class="brutal-btn bg-emerald-200 group-hover:bg-emerald-300 text-zinc-900 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2">
-            <span>View Details</span>
-            <span>→</span>
-          </span>
-        </div>
-      </a>
-    </div>
-  </div>
+<span>★ STOMACH ACID IS STRONG ENOUGH TO DISSOLVE ZINC, YET MUCUS PROTECTS YOUR STOMACH WALL! • 胃酸強大卻不會消化自己！</span>
+
+<span>★ YOU PRODUCE ABOUT 1 TO 1.5 LITERS OF SALIVA EVERY SINGLE DAY! • 你每天製造約 1 至 1.5 公升口水！</span>
+
+<span>★ FOOD TAKES ONLY 7 SECONDS TO TRAVEL DOWN YOUR ESOPHAGUS! • 食物只需 7 秒就能通過食道進入胃部！</span>
+
+</div>
+
+<!-- Duplicate for seamless infinite loop -->
+
+<div class="flex items-center gap-8 px-4" aria-hidden="true">
+
+<span>★ YOUR SMALL INTESTINE IS ABOUT 6 METERS LONG — LONGER THAN A MINIBUS! • 小腸長度約有6米，比小巴還要長！</span>
+
+<span>★ STOMACH ACID IS STRONG ENOUGH TO DISSOLVE ZINC, YET MUCUS PROTECTS YOUR STOMACH WALL! • 胃酸強大卻不會消化自己！</span>
+
+<span>★ YOU PRODUCE ABOUT 1 TO 1.5 LITERS OF SALIVA EVERY SINGLE DAY! • 你每天製造約 1 至 1.5 公升口水！</span>
+
+<span>★ FOOD TAKES ONLY 7 SECONDS TO TRAVEL DOWN YOUR ESOPHAGUS! • 食物只需 7 秒就能通過食道進入胃部！</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ==================== 2. HERO SECTION (SHORT INTRO) ==================== -->
+
+<header id="home" class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 pb-8">
+
+<div class="brutal-card bg-gradient-to-br from-amber-100 via-rose-50 to-sky-100 p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+
+<div class="hidden sm:flex absolute top-5 left-6 w-12 h-12 rounded-2xl bg-yellow-300 border-2 border-zinc-900 rotate-[-10deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
+
+🍎
+
+</div>
+
+<div class="hidden sm:flex absolute bottom-5 right-6 w-12 h-12 rounded-2xl bg-emerald-300 border-2 border-zinc-900 rotate-[12deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
+
+🥦
+
+</div>
+
+
+
+<span class="inline-block bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-4 py-1 text-xs sm:text-sm font-bold text-zinc-900 mb-4">
+
+🧬 ASD3018 Human Physiology • Community Gut Health Lab
+
+</span>
+
+
+
+<h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-zinc-900 leading-tight mb-4">
+
+Digest Lab: Explore Your Inner Food Factory!
+
+</h1>
+
+
+
+<p class="max-w-2xl mx-auto text-base sm:text-lg text-zinc-700 font-medium leading-relaxed mb-7">
+
+Every bite you take goes on an amazing adventure! Discover how your cute hard-working organs turn daily meals into energy, and learn how to keep your tummy happy and healthy.
+
+</p>
+
+
+
+<div class="flex flex-wrap items-center justify-center gap-4">
+
+<a href="#organ-explorer" class="brutal-btn bg-yellow-300 hover:bg-yellow-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2">
+
+<span>🫧 Explore Cute Organs</span>
+
+<span>↓</span>
+
+</a>
+
+<a href="#food-road" class="brutal-btn bg-emerald-300 hover:bg-emerald-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2">
+
+<span>🍔 Check Out Road of the Food</span>
+
+<span>↓</span>
+
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- ==================== 3. MIDDLE SECTION: ORGAN BUBBLE EXPLORER ==================== -->
+
+<section id="organ-explorer" class="max-w-6xl mx-auto px-4 sm:px-8 py-8">
+
+<div class="text-center mb-6">
+
+<span class="inline-block bg-sky-200 border-2 border-zinc-900 rounded-full px-3.5 py-0.5 text-xs font-bold uppercase tracking-wider mb-2">
+
+Interactive Body Map
+
+</span>
+
+<h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900">
+
+Meet Your Digestive Squad!
+
+</h2>
+
+<p class="text-zinc-600 text-sm sm:text-base mt-1">
+
+Tap any organ bubble around the body to see how it works inside you! / 試試點擊周圍的器官泡泡！
+
+</p>
+
+</div>
+
+
+
+<div class="brutal-card bg-white p-4 sm:p-8 relative overflow-hidden min-h-[480px] lg:min-h-[540px] flex flex-col justify-center">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+
+
+<!-- Left Column Bubbles (3 Organs) -->
+
+<div class="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1">
+
+<button type="button" onclick="openOrganDetail('mouth')" class="organ-bubble bg-rose-100 p-3.5 flex items-center gap-3.5 text-left">
+
+<div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-12 h-12">
+
+<ellipse cx="32" cy="34" rx="22" ry="16" fill="#fb7185" stroke="#18181b" stroke-width="3"/>
+
+<path d="M16 32 Q32 46 48 32" fill="#be123c"/>
+
+<rect x="23" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
+
+<rect x="30" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
+
+<rect x="37" y="21" width="6" height="6" rx="1.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
+
+<ellipse cx="32" cy="41" rx="9" ry="5" fill="#fda4af"/>
+
+<circle cx="14" cy="24" r="3" fill="#fde047"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-lg text-zinc-900 leading-tight">Mouth &amp; Saliva</div>
+
+<div class="font-bold text-sm text-rose-700">口腔與唾液腺</div>
+
+</div>
+
+</button>
+
+
+
+<button type="button" onclick="openOrganDetail('esophagus')" class="organ-bubble bg-amber-100 p-3.5 flex items-center gap-3.5 text-left">
+
+<div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-12 h-12">
+
+<path d="M26 10 C26 24, 38 38, 34 54" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
+
+<path d="M26 10 C26 24, 38 38, 34 54" fill="none" stroke="#fdba74" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 6"/>
+
+<circle cx="28" cy="26" r="2.2" fill="#18181b"/>
+
+<circle cx="35" cy="27" r="2.2" fill="#18181b"/>
+
+<path d="M29 31 Q32 34 34 31" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-lg text-zinc-900 leading-tight">Esophagus</div>
+
+<div class="font-bold text-sm text-amber-800">食道 (食物滑梯)</div>
+
+</div>
+
+</button>
+
+
+
+<button type="button" onclick="openOrganDetail('stomach')" class="organ-bubble bg-pink-200 p-3.5 flex items-center gap-3.5 text-left">
+
+<div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-12 h-12">
+
+<path d="M26 12 C44 10, 54 28, 46 44 C38 56, 16 52, 16 38 C16 30, 24 26, 26 12 Z" fill="#f472b6" stroke="#18181b" stroke-width="3"/>
+
+<circle cx="29" cy="34" r="2.5" fill="#18181b"/>
+
+<circle cx="39" cy="34" r="2.5" fill="#18181b"/>
+
+<path d="M31 39 Q34 43 37 39" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/>
+
+<circle cx="25" cy="37" r="2.5" fill="#fecdd3"/>
+
+<circle cx="43" cy="37" r="2.5" fill="#fecdd3"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-lg text-zinc-900 leading-tight">Stomach</div>
+
+<div class="font-bold text-sm text-pink-800">胃部 (胃酸攪拌機)</div>
+
+</div>
+
+</button>
+
+</div>
+
+
+
+<!-- Centerpiece: Big Kawaii Illustrated Digestive System -->
+
+<div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
+
+<div class="relative bg-gradient-to-b from-sky-100 to-emerald-50 border-[2.5px] border-zinc-900 rounded-[28px] p-4 w-full max-w-[310px] shadow-[4px_4px_0px_#18181b]">
+
+<div class="text-center mb-1">
+
+<span class="bg-yellow-300 border border-zinc-900 rounded-full px-3 py-0.5 text-xs font-bold">
+
+✨ Cute Body Map 可愛消化圖 ✨
+
+</span>
+
+</div>
+
+
+
+<svg viewBox="0 0 260 340" class="w-full h-auto drop-shadow-sm" aria-label="Cute illustrated digestive system">
+
+<path d="M92,38 C92,14 168,14 168,38 C168,58 156,70 156,82 L204,104 C214,108 216,122 208,132 L182,162 L182,272 C182,286 170,296 156,296 L152,324 L134,324 L130,296 L126,324 L108,324 L104,296 C90,296 78,286 78,272 L78,162 L52,132 C44,122 46,108 56,104 L104,82 C104,70 92,58 92,38 Z"
+
+fill="#ffedd5" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+
+<circle cx="114" cy="36" r="3" fill="#18181b"/>
+
+<circle cx="146" cy="36" r="3" fill="#18181b"/>
+
+<ellipse cx="106" cy="42" rx="4.5" ry="2.5" fill="#fda4af"/>
+
+<ellipse cx="154" cy="42" rx="4.5" ry="2.5" fill="#fda4af"/>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('mouth')">
+
+<ellipse cx="130" cy="47" rx="12" ry="8" fill="#fb7185" stroke="#18181b" stroke-width="2.5"/>
+
+<path d="M123 48 Q130 53 137 48" fill="#fda4af"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('esophagus')">
+
+<path d="M130,55 L130,126" stroke="#fdba74" stroke-width="11" stroke-linecap="round"/>
+
+<path d="M130,55 L130,126" stroke="#18181b" stroke-width="11" stroke-linecap="round" opacity="0.15"/>
+
+<line x1="130" y1="56" x2="130" y2="124" stroke="#fb923c" stroke-width="7" stroke-linecap="round"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('liver')">
+
+<path d="M88,128 Q122,116 134,136 Q112,156 86,144 Z" fill="#c2410c" stroke="#18181b" stroke-width="2.5"/>
+
+<circle cx="102" cy="135" r="1.8" fill="#fff"/>
+
+<circle cx="111" cy="135" r="1.8" fill="#fff"/>
+
+<circle cx="116" cy="147" r="6" fill="#4ade80" stroke="#18181b" stroke-width="2"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('stomach')">
+
+<path d="M130,124 C158,122 168,154 144,168 C126,176 114,156 130,124 Z"
+
+fill="#f472b6" stroke="#18181b" stroke-width="2.5"/>
+
+<circle cx="139" cy="146" r="2" fill="#18181b"/>
+
+<circle cx="149" cy="146" r="2" fill="#18181b"/>
+
+<path d="M142 151 Q144 154 146 151" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('pancreas')">
+
+<path d="M114,173 Q136,166 154,175 Q138,184 114,178 Z" fill="#fde047" stroke="#18181b" stroke-width="2.2"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('large_intestine')">
+
+<path d="M94,256 L94,192 L166,192 L166,258 L130,276"
+
+fill="none" stroke="#18181b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+
+<path d="M94,256 L94,192 L166,192 L166,258 L130,276"
+
+fill="none" stroke="#fb923c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+
+</g>
+
+
+
+<g class="cursor-pointer hover:opacity-85" onclick="openOrganDetail('small_intestine')">
+
+<path d="M110,208 Q150,208 130,222 Q110,236 150,236 Q130,250 112,250"
+
+fill="none" stroke="#18181b" stroke-width="12" stroke-linecap="round"/>
+
+<path d="M110,208 Q150,208 130,222 Q110,236 150,236 Q130,250 112,250"
+
+fill="none" stroke="#fda4af" stroke-width="8" stroke-linecap="round"/>
+
+<circle cx="125" cy="222" r="1.8" fill="#18181b"/>
+
+<circle cx="135" cy="222" r="1.8" fill="#18181b"/>
+
+</g>
+
+
+
+<text x="64" y="88" font-size="14">✨</text>
+
+<text x="182" y="88" font-size="14">✨</text>
+
+</svg>
+
+</div>
+
+</div>
+
+
+
+<!-- Right Column Bubbles (4 Organs) -->
+
+<div class="lg:col-span-4 flex flex-col gap-3.5 order-3">
+
+<button type="button" onclick="openOrganDetail('liver')" class="organ-bubble bg-orange-100 p-3 flex items-center gap-3.5 text-left">
+
+<div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-11 h-11">
+
+<path d="M10 34 Q24 14 54 22 Q48 44 16 46 Q8 42 10 34 Z" fill="#ea580c" stroke="#18181b" stroke-width="3"/>
+
+<circle cx="42" cy="44" r="7" fill="#4ade80" stroke="#18181b" stroke-width="2.5"/>
+
+<circle cx="24" cy="30" r="2.2" fill="#fff"/>
+
+<circle cx="33" cy="30" r="2.2" fill="#fff"/>
+
+<path d="M26 35 Q28.5 38 31 35" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Liver &amp; Gallbladder</div>
+
+<div class="font-bold text-xs sm:text-sm text-orange-800">肝臟與膽囊 (膽汁工廠)</div>
+
+</div>
+
+</button>
+
+
+
+<button type="button" onclick="openOrganDetail('pancreas')" class="organ-bubble bg-yellow-100 p-3 flex items-center gap-3.5 text-left">
+
+<div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-11 h-11">
+
+<path d="M10 38 Q26 22 54 28 Q46 46 14 44 Z" fill="#facc15" stroke="#18181b" stroke-width="3"/>
+
+<circle cx="28" cy="34" r="2.2" fill="#18181b"/>
+
+<circle cx="37" cy="34" r="2.2" fill="#18181b"/>
+
+<path d="M30 39 Q32.5 42 35 39" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Pancreas</div>
+
+<div class="font-bold text-xs sm:text-sm text-yellow-800">胰臟 (消化酵素專家)</div>
+
+</div>
+
+</button>
+
+
+
+<button type="button" onclick="openOrganDetail('small_intestine')" class="organ-bubble bg-purple-100 p-3 flex items-center gap-3.5 text-left">
+
+<div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-11 h-11">
+
+<path d="M16 20 Q48 20 32 32 Q16 44 48 44" fill="none" stroke="#18181b" stroke-width="13" stroke-linecap="round"/>
+
+<path d="M16 20 Q48 20 32 32 Q16 44 48 44" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/>
+
+<circle cx="28" cy="31" r="2" fill="#18181b"/>
+
+<circle cx="36" cy="31" r="2" fill="#18181b"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Small Intestine</div>
+
+<div class="font-bold text-xs sm:text-sm text-purple-800">小腸 (營養吸收站)</div>
+
+</div>
+
+</button>
+
+
+
+<button type="button" onclick="openOrganDetail('large_intestine')" class="organ-bubble bg-emerald-100 p-3 flex items-center gap-3.5 text-left">
+
+<div class="w-14 h-14 rounded-2xl bg-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
+
+<svg viewBox="0 0 64 64" class="w-11 h-11">
+
+<path d="M16 48 L16 18 L48 18 L48 48 L32 54" fill="none" stroke="#18181b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+
+<path d="M16 48 L16 18 L48 18 L48 48 L32 54" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="28" cy="18" r="2" fill="#18181b"/>
+
+<circle cx="36" cy="18" r="2" fill="#18181b"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">Large Intestine</div>
+
+<div class="font-bold text-xs sm:text-sm text-emerald-800">大腸 (水分回收站)</div>
+
+</div>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- === VIEW B: FULL-STAGE SUMMARY OVERLAY WHEN AN ORGAN BUBBLE IS CLICKED === -->
+
+<div
+
+id="organ-detail-overlay"
+
+class="hidden-overlay fixed sm:absolute inset-0 z-50 sm:z-30 bg-amber-50 p-5 sm:p-10 flex flex-col justify-between overflow-y-auto"
+
+role="dialog"
+
+aria-modal="true"
+
+>
+
+<div class="max-w-4xl mx-auto w-full my-auto">
+
+<div class="flex flex-col md:flex-row items-center gap-6 sm:gap-10">
+
+<div id="detail-organ-art" class="w-40 h-40 sm:w-52 sm:h-52 rounded-[32px] bg-white border-[3px] border-zinc-900 shadow-[6px_6px_0px_#18181b] flex items-center justify-center shrink-0 p-4">
+
+</div>
+
+
+
+<div class="flex-1 text-center md:text-left">
+
+<span id="detail-organ-tag" class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-2">
+
+Digestive Organ Spotlight
+
+</span>
+
+<h3 id="detail-organ-title" class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 mb-1">
+
+Stomach
+
+</h3>
+
+<p id="detail-organ-zh-title" class="font-bold text-lg sm:text-xl text-rose-600 mb-4">
+
+胃部 • 食物攪拌機
+
+</p>
+
+
+
+<div class="bg-white border-[2.5px] border-zinc-900 rounded-2xl p-4 sm:p-5 shadow-[4px_4px_0px_#18181b] space-y-3 text-left">
+
+<div>
+
+<h4 class="font-display font-bold text-sm uppercase tracking-wider text-zinc-500">
+
+⚙️ How It Works in Your Body / 運作原理
+
+</h4>
+
+<p id="detail-organ-desc-en" class="text-zinc-800 font-medium text-sm sm:text-base mt-1"></p>
+
+<p id="detail-organ-desc-zh" class="text-zinc-600 font-medium text-sm mt-1"></p>
+
+</div>
+
+
+
+<div class="pt-2 border-t-2 border-dashed border-zinc-200">
+
+<h4 class="font-display font-bold text-sm uppercase tracking-wider text-emerald-700">
+
+💡 Health Tip &amp; Fun Fact / 護腸小貼士
+
+</h4>
+
+<p id="detail-organ-tip" class="text-zinc-800 font-semibold text-sm mt-1"></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="flex justify-end mt-6 pt-2">
+
+<button
+
+type="button"
+
+onclick="closeOrganDetail()"
+
+class="brutal-btn bg-yellow-300 hover:bg-yellow-400 text-zinc-900 px-6 py-3 text-base sm:text-lg inline-flex items-center gap-2"
+
+>
+
+<span>← Back to Organs</span>
+
+<span class="text-sm font-bold">返回器官總覽</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
 
-  <!-- ==================== 4. BOTTOM SECTION: CHECK OUT ROAD OF THE FOOD ==================== -->
-  <section id="food-road" class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
-    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
-  <!-- Bread, Steak, Avocado cards -->
+
+
+<!-- ==================== DEDICATED DISEASES SECTION ==================== -->
+
+<section id="diseases-section" class="max-w-6xl mx-auto px-4 sm:px-8 py-12">
+
+<div class="brutal-card bg-white p-6 sm:p-10">
+
+<div class="text-center mb-8">
+
+<span class="inline-block bg-rose-200 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
+
+Clinical Spotlight
+
+</span>
+
+<h2 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900">
+
+Diseases !!
+
+</h2>
+
+<p class="text-zinc-700 font-semibold text-base sm:text-xl mt-1.5">
+
+Digestive system related diseases
+
+<span class="block text-sm sm:text-base text-zinc-500 font-medium mt-0.5">
+
+消化系統相關疾病與藥物治療
+
+</span>
+
+</p>
+
 </div>
-    <div class="text-center mb-7">
-      <span class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
-        Interactive Digestion Simulator • 互動消化旅程動畫
-      </span>
-      <h2 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900">
-        Check Out Road of the Food
-      </h2>
-      <p class="text-zinc-700 font-medium text-base sm:text-lg mt-1.5">
-        Have a look at what happens inside your body after eating!
-        <span class="block text-sm sm:text-base text-zinc-600">看看吃下食物後，身體裡發生了什麼奇妙旅程！</span>
-      </p>
-    </div>
 
-    <div class="brutal-card bg-white p-5 sm:p-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-        <!-- LEFT PANEL: 3 Cute Food Items -->
-        <div class="lg:col-span-3 bg-amber-50 border-[2.5px] border-dashed border-zinc-900 rounded-2xl p-4 flex flex-col justify-between">
-          <div>
-            <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
-              1. Pick a Snack! 選擇食物
-            </h3>
-            <p class="text-xs text-zinc-600 text-center font-medium mt-1 mb-4">
-              Drag into the cute mouth OR tap to start! / 拖入嘴巴或直接點擊播放！
-            </p>
 
-            <div class="space-y-3">
-              <!-- Bread -->
-              <div
-                id="btn-food-carb"
-                class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
-                draggable="true"
-                data-type="carb"
-              >
-                <span class="text-3xl">🍞</span>
-                <div>
-                  <div class="font-display font-bold text-base text-zinc-900">Bread 麵包</div>
-                  <div class="text-xs font-bold text-amber-700">Carbohydrates 碳水化合物</div>
-                </div>
-              </div>
+<!-- Two Disease Cards -->
 
-              <!-- Steak -->
-              <div
-                id="btn-food-protein"
-                class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
-                draggable="true"
-                data-type="protein"
-              >
-                <span class="text-3xl">🥩</span>
-                <div>
-                  <div class="font-display font-bold text-base text-zinc-900">Steak 牛排</div>
-                  <div class="text-xs font-bold text-rose-700">Proteins 蛋白質</div>
-                </div>
-              </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-              <!-- Avocado -->
-              <div
-                id="btn-food-fat"
-                class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
-                draggable="true"
-                data-type="fat"
-              >
-                <span class="text-3xl">🥑</span>
-                <div>
-                  <div class="font-display font-bold text-base text-zinc-900">Avocado 牛油果</div>
-                  <div class="text-xs font-bold text-emerald-700">Lipids 脂肪</div>
-                </div>
-              </div>
-            </div>
-          </div>
+<!-- Card 1: Clicking card opens original popup modal; clicking button navigates to new page gastric-ulcer.html -->
 
-          <div class="mt-5 pt-3 border-t-2 border-zinc-200 text-center">
-            <button
-              type="button"
-              onclick="resetSimulator()"
-              class="text-xs font-bold text-zinc-600 hover:text-zinc-900 underline"
-            >
-              ↺ Reset Animation 重置動畫
-            </button>
-          </div>
-        </div>
+<div
 
-        <!-- CENTER STAGE: Cute Detailed SVG Digestive Tract + Poop Finale -->
-        <div
-          id="sim-drop-zone"
-          class="body-stage lg:col-span-4 bg-gradient-to-b from-sky-100 via-teal-50 to-emerald-100 border-[2.5px] border-zinc-900 rounded-2xl p-4 relative flex flex-col items-center justify-center min-h-[430px] overflow-hidden transition-all"
-        >
-          <!-- Status Pill -->
-          <div id="sim-status-pill" class="z-10 bg-zinc-900 text-yellow-300 font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-md mb-2 text-center">
-            ⬇️ Drop food into Mouth or Tap a Card!
-          </div>
+onclick="openDiseaseModal('disease1')"
 
-          <!-- Cute Detailed SVG Model -->
-          <svg id="cute-sim-svg" viewBox="0 0 300 410" class="w-full max-w-[275px] h-auto overflow-visible">
-            <!-- Chibi Body Outline -->
-            <path d="M105,42 C105,12 195,12 195,42 C195,66 180,80 180,94 L236,120 C248,125 250,142 240,154 L210,188 L210,318 C210,334 196,346 180,346 L176,386 L154,386 L150,348 L146,386 L124,386 L120,346 C104,346 90,334 90,318 L90,188 L60,154 C50,142 52,125 64,120 L120,94 C120,80 105,66 105,42 Z"
-                  fill="#ffedd5" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+role="button"
 
-            <!-- Kawaii Face Eyes & Rosy Cheeks -->
-            <circle cx="132" cy="40" r="3.5" fill="#18181b"/>
-            <circle cx="168" cy="40" r="3.5" fill="#18181b"/>
-            <circle cx="131" cy="39" r="1.2" fill="#ffffff"/>
-            <circle cx="167" cy="39" r="1.2" fill="#ffffff"/>
-            <ellipse cx="122" cy="48" rx="5.5" ry="3" fill="#fda4af"/>
-            <ellipse cx="178" cy="48" rx="5.5" ry="3" fill="#fda4af"/>
+tabindex="0"
 
-            <!-- Pulse Ring around Mouth Drop Target -->
-            <circle cx="150" cy="58" r="20" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 4" class="mouth-pulse"/>
+onkeydown="if(event.key==='Enter' || event.key===' ') openDiseaseModal('disease1')"
 
-            <!-- Step 1: Mouth -->
-            <ellipse cx="150" cy="58" rx="15" ry="11" fill="#fb7185" stroke="#18181b" stroke-width="3"/>
-            <path d="M141 60 Q150 67 159 60" fill="#fda4af"/>
-            <rect x="206" y="45" width="76" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <text x="244" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#18181b">1. Mouth 口腔</text>
+class="disease-photo-card brutal-card brutal-card-hover bg-rose-50/80 overflow-hidden flex flex-col justify-between group cursor-pointer"
 
-            <!-- Step 2: Esophagus -->
-            <path d="M150,69 L150,148" stroke="#18181b" stroke-width="16" stroke-linecap="round"/>
-            <path d="M150,69 L150,148" stroke="#fdba74" stroke-width="10" stroke-linecap="round"/>
-            <path d="M150,74 L150,144" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
-            <rect x="206" y="96" width="88" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <text x="250" y="111" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181b">2. Esophagus 食道</text>
+>
 
-            <!-- Liver & Gallbladder (Helper Organs) -->
-            <path d="M100,152 Q140,138 154,162 Q128,186 98,172 Z" fill="#ea580c" stroke="#18181b" stroke-width="3"/>
-            <circle cx="134" cy="176" r="7.5" fill="#4ade80" stroke="#18181b" stroke-width="2.5"/>
-            <rect x="8" y="148" width="84" height="22" rx="11" fill="#fed7aa" stroke="#18181b" stroke-width="2"/>
-            <text x="50" y="163" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">Liver/Bile 肝膽</text>
+<div>
 
-            <!-- Step 3: Cute Stomach -->
-            <path d="M150,146 C184,144 196,184 166,202 C144,212 130,186 150,146 Z"
-                  fill="#f472b6" stroke="#18181b" stroke-width="3"/>
-            <!-- Cute Stomach Face -->
-            <circle cx="161" cy="173" r="2.2" fill="#18181b"/>
-            <circle cx="173" cy="173" r="2.2" fill="#18181b"/>
-            <path d="M165 178 Q167 181 169 178" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
-            <!-- Churning Acid Bubbles inside Stomach -->
-            <circle cx="156" cy="190" r="3" fill="#fde047" class="acid-bubble"/>
-            <circle cx="172" cy="192" r="2.5" fill="#ffffff" class="acid-bubble" style="animation-delay:0.6s;"/>
+<div class="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2.5px] border-zinc-900 bg-zinc-200">
 
-            <rect x="204" y="164" width="88" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <text x="248" y="179" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181b">3. Stomach 胃部</text>
+<img
 
-            <!-- Step 5: Large Intestine Frame -->
-            <path d="M108,306 L108,228 L192,228 L192,308 L150,328"
-                  fill="none" stroke="#18181b" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
-            <path d="M108,306 L108,228 L192,228 L192,308 L150,328"
-                  fill="none" stroke="#34d399" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
-            <rect x="204" y="274" width="90" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <text x="249" y="289" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">5. Large Int. 大腸</text>
+src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=85"
 
-            <!-- Step 4: Small Intestine Coils -->
-            <path d="M126,248 Q174,248 150,264 Q126,280 174,280 Q150,296 128,296"
-                  fill="none" stroke="#18181b" stroke-width="15" stroke-linecap="round"/>
-            <path d="M126,248 Q174,248 150,264 Q126,280 174,280 Q150,296 128,296"
-                  fill="none" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
-            <rect x="6" y="258" width="90" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <text x="51" y="273" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">4. Small Int. 小腸</text>
+alt="Gastric Ulcer and Omeprazole"
 
-            <!-- Animated Cute Food Bolus Group -->
-            <g id="food-bolus-group" transform="translate(150, 58)" style="opacity: 0;">
-              <circle id="bolus-circle" cx="0" cy="0" r="13" fill="#f59e0b" stroke="#18181b" stroke-width="2.5"/>
-              <text id="bolus-emoji" x="0" y="5" text-anchor="middle" font-size="14">🍞</text>
-            </g>
-          </svg>
+class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 
-          <!-- FINALE POOP EMOJI FLYING TOWARD THE USER -->
-          <div
-            id="poop-finale-overlay"
-            class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center hidden"
-          >
-            <div id="poop-emoji-actor" class="absolute top-3/4 left-1/2 flex flex-col items-center">
-              <span class="text-6xl drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]">💩</span>
-              <span class="bg-yellow-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold whitespace-nowrap mt-1">
-                Bye-bye Waste! 順利排出！✨
-              </span>
-            </div>
-          </div>
-        </div>
+/>
 
-        <!-- RIGHT PANEL: Bilingual Step-by-Step Readout -->
-        <div class="lg:col-span-5 bg-zinc-50 border-[2.5px] border-zinc-900 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-[4px_4px_0px_#18181b]">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span id="sim-step-badge" class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-3.5 py-1 text-xs sm:text-sm font-display font-bold text-zinc-900">
-                Ready 準備出發
-              </span>
-              <span id="sim-food-tag" class="text-xs font-bold text-zinc-500">
-                Select a food item ←
-              </span>
-            </div>
+<span class="absolute top-3.5 left-3.5 bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-3.5 py-1 text-xs font-bold text-zinc-900">
 
-            <h3 id="sim-step-title" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 leading-snug mb-1">
-              Watch Food Travel Through Your Body!
-            </h3>
-            <p id="sim-step-zh-title" class="font-bold text-base sm:text-lg text-emerald-700 mb-3">
-              看看食物如何在體內消化與吸收！
-            </p>
+Disease 01 • Stomach
 
-            <div class="bg-white border-2 border-zinc-900 rounded-xl p-4 space-y-2.5">
-              <p id="sim-step-desc-en" class="text-zinc-800 font-medium text-sm sm:text-base leading-relaxed">
-                Choose <strong>Bread 🍞</strong>, <strong>Steak 🥩</strong>, or <strong>Avocado 🥑</strong> on the left to watch enzymes break down nutrients step-by-step—all the way to the finale!
-              </p>
-              <p id="sim-step-desc-zh" class="text-zinc-600 font-medium text-sm leading-relaxed border-t border-dashed border-zinc-200 pt-2.5">
-                請在左側選擇<strong>麵包 🍞</strong>、<strong>牛排 🥩</strong>或<strong>牛油果 🥑</strong>，觀察消化酵素如何一步步分解營養，直到最後排出體外！
-              </p>
-            </div>
-          </div>
+</span>
 
-          <!-- 5 Interactive Progress Dots -->
-          <div class="mt-6 pt-4 border-t-2 border-zinc-200">
-            <div class="flex items-center justify-between text-xs font-bold text-zinc-500 mb-2">
-              <span>Digestion Progress 消化進度</span>
-              <span id="sim-step-counter">0 / 5</span>
-            </div>
-            <div class="grid grid-cols-5 gap-2">
-              <button type="button" onclick="jumpToStep(0)" id="sim-dot-0" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
-                1 👄
-              </button>
-              <button type="button" onclick="jumpToStep(1)" id="sim-dot-1" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
-                2 🛝
-              </button>
-              <button type="button" onclick="jumpToStep(2)" id="sim-dot-2" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
-                3 🫧
-              </button>
-              <button type="button" onclick="jumpToStep(3)" id="sim-dot-3" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
-                4 ✨
-              </button>
-              <button type="button" onclick="jumpToStep(4)" id="sim-dot-4" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
-                5 💩
-              </button>
-            </div>
-          </div>
-        </div>
+</div>
 
-      </div>
-    </div>
-  </section>
 
-  <!-- ==================== 5. ABOUT & FOOTER ==================== -->
-  <footer id="about" class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-12">
-    <div class="brutal-card bg-zinc-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-yellow-300 text-zinc-900 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">
-          🧪 About Digest Lab • 關於消化實驗室
-        </div>
-        <h3 class="font-display text-xl sm:text-2xl font-bold">
-          Community Digestive Health Promotion Project
-        </h3>
-        <p class="text-zinc-300 text-sm mt-1 max-w-2xl">
-          PBL <strong>ASD3018 Human Physiology</strong> </p> <p class="text-zinc-300 text-sm mt-1 max-w-2xl"></p>26/27 AS114216 Higher Diploma in Dispensing Studies 
-        </p>
-      </div>
-      <a href="#home" class="brutal-btn bg-white text-zinc-900 px-5 py-2.5 text-sm shrink-0">
-        ↑ Back to Top 回到頂部
-      </a>
-    </div>
-  </footer>
 
-  <!-- ==================== DISEASE INFO MODAL (FOR NAV DROPDOWN & CARDS) ==================== -->
-  <div id="disease-modal" class="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="brutal-card bg-white max-w-xl w-full p-6 sm:p-8 relative">
-      <button
-        type="button"
-        onclick="closeDiseaseModal()"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-200 border-2 border-zinc-900 font-bold flex items-center justify-center hover:bg-rose-300"
-        aria-label="Close modal"
-      >
-        ✕
-      </button>
-      <div id="disease-modal-icon" class="text-4xl mb-2">🔥</div>
-      <span id="disease-modal-badge" class="inline-block bg-yellow-300 border border-zinc-900 rounded-full px-3 py-0.5 text-xs font-bold mb-2">
-        Disease 1
-      </span>
-      <h3 id="disease-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-2">
-        GERD (Gastroesophageal Reflux Disease)
-      </h3>
-      <div class="space-y-3 text-sm sm:text-base text-zinc-700">
-        <p id="disease-modal-patho"></p>
-        <div class="bg-emerald-50 border-2 border-zinc-900 rounded-xl p-3.5">
-          <div class="font-display font-bold text-emerald-900 text-sm uppercase">💊 Medication &amp; Care / 藥物與護理</div>
-          <p id="disease-modal-med" class="text-sm text-zinc-800 mt-1"></p>
-        </div>
-      </div>
-      <div class="mt-6 flex justify-end">
-        <button type="button" onclick="closeDiseaseModal()" class="brutal-btn bg-yellow-300 px-5 py-2 text-sm">
-          Got it! 明白了 ✓
-        </button>
-      </div>
-    </div>
-  </div>
-  <script src="main.js"></script>
+<div class="p-6 pb-4">
+
+<h3 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-1">
+
+Gastric Ulcer 胃潰瘍
+
+</h3>
+
+<p class="text-sm sm:text-base font-bold text-rose-700">
+
+Drug to help: Omeprazole
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="px-6 pb-6 pt-2">
+
+<a
+
+href="gu.html"
+
+onclick="event.stopPropagation()"
+
+class="brutal-btn motion-btn bg-rose-200 hover:bg-rose-300 text-zinc-900 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2"
+
+>
+
+<span>View Details</span>
+
+<span class="btn-arrow">→</span>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<!-- Card 2: Ulcerative Colitis -> Mesalazine -->
+
+<div
+
+onclick="openDiseaseModal('disease2')"
+
+role="button"
+
+tabindex="0"
+
+onkeydown="if(event.key==='Enter' || event.key===' ') openDiseaseModal('disease2')"
+
+class="disease-photo-card brutal-card brutal-card-hover bg-emerald-50/80 overflow-hidden flex flex-col justify-between group cursor-pointer"
+
+>
+
+<div>
+
+<div class="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2.5px] border-zinc-900 bg-zinc-200">
+
+<img
+
+src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=85"
+
+alt="Ulcerative Colitis and Mesalazine"
+
+class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+
+/>
+
+<span class="absolute top-3.5 left-3.5 bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-3.5 py-1 text-xs font-bold text-zinc-900">
+
+Disease 02 • Large Intestine
+
+</span>
+
+</div>
+
+
+
+<div class="p-6 pb-4">
+
+<h3 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-1">
+
+Ulcerative Colitis 潰瘍性結腸炎
+
+</h3>
+
+<p class="text-sm sm:text-base font-bold text-emerald-800">
+
+Drug to help: Mesalazine
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="px-6 pb-6 pt-2">
+
+<span class="brutal-btn motion-btn bg-emerald-200 group-hover:bg-emerald-300 text-zinc-900 px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2">
+
+<span>View Details</span>
+
+<span class="btn-arrow">→</span>
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ==================== 4. BOTTOM SECTION: CHECK OUT ROAD OF THE FOOD ==================== -->
+
+<section id="food-road" class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
+
+<div class="text-center mb-7">
+
+<span class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
+
+Interactive Digestion Simulator • 互動消化旅程動畫
+
+</span>
+
+<h2 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900">
+
+Check Out Road of the Food
+
+</h2>
+
+<p class="text-zinc-700 font-medium text-base sm:text-lg mt-1.5">
+
+Have a look at what happens inside your body after eating!
+
+<span class="block text-sm sm:text-base text-zinc-600">看看吃下食物後，身體裡發生了什麼奇妙旅程！</span>
+
+</p>
+
+</div>
+
+
+
+<div class="brutal-card bg-white p-5 sm:p-8">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+
+
+<!-- LEFT PANEL: 3 Cute Food Items -->
+
+<div class="lg:col-span-3 bg-amber-50 border-[2.5px] border-dashed border-zinc-900 rounded-2xl p-4 flex flex-col justify-between">
+
+<div>
+
+<h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+
+Pick a Snack! 選擇食物
+</h3>
+
+<p class="text-xs text-zinc-600 text-center font-medium mt-1 mb-4">
+
+Drag into the cute mouth OR tap to start! / 拖入嘴巴或直接點擊播放！
+
+</p>
+
+
+
+<div class="space-y-3">
+
+<div
+
+id="btn-food-carb"
+
+class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
+
+draggable="true"
+
+data-type="carb"
+
+>
+
+<span class="text-3xl">🍞</span>
+
+<div>
+
+<div class="font-display font-bold text-base text-zinc-900">Bread 麵包</div>
+
+<div class="text-xs font-bold text-amber-700">Carbohydrates 碳水化合物</div>
+
+</div>
+
+</div>
+
+
+
+<div
+
+id="btn-food-protein"
+
+class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
+
+draggable="true"
+
+data-type="protein"
+
+>
+
+<span class="text-3xl">🥩</span>
+
+<div>
+
+<div class="font-display font-bold text-base text-zinc-900">Steak 牛排</div>
+
+<div class="text-xs font-bold text-rose-700">Proteins 蛋白質</div>
+
+</div>
+
+</div>
+
+
+
+<div
+
+id="btn-food-fat"
+
+class="food-card-btn brutal-card bg-white p-3 cursor-grab active:cursor-grabbing flex items-center gap-3 select-none"
+
+draggable="true"
+
+data-type="fat"
+
+>
+
+<span class="text-3xl">🥑</span>
+
+<div>
+
+<div class="font-display font-bold text-base text-zinc-900">Avocado 牛油果</div>
+
+<div class="text-xs font-bold text-emerald-700">Lipids 脂肪</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="mt-5 pt-3 border-t-2 border-zinc-200 text-center">
+
+<button
+
+type="button"
+
+onclick="resetSimulator()"
+
+class="text-xs font-bold text-zinc-600 hover:text-zinc-900 underline"
+
+>
+
+↺ Reset Animation 重置動畫
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- CENTER STAGE: Cute Detailed SVG Digestive Tract + Poop Finale -->
+
+<div
+
+id="sim-drop-zone"
+
+class="body-stage lg:col-span-4 bg-gradient-to-b from-sky-100 via-teal-50 to-emerald-100 border-[2.5px] border-zinc-900 rounded-2xl p-4 relative flex flex-col items-center justify-center min-h-[430px] overflow-hidden transition-all"
+
+>
+
+<div id="sim-status-pill" class="z-10 bg-zinc-900 text-yellow-300 font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-md mb-2 text-center">
+
+⬇️ Drop food into Mouth or Tap a Card!
+
+</div>
+
+
+
+<svg id="cute-sim-svg" viewBox="0 0 300 410" class="w-full max-w-[275px] h-auto overflow-visible">
+
+<path d="M105,42 C105,12 195,12 195,42 C195,66 180,80 180,94 L236,120 C248,125 250,142 240,154 L210,188 L210,318 C210,334 196,346 180,346 L176,386 L154,386 L150,348 L146,386 L124,386 L120,346 C104,346 90,334 90,318 L90,188 L60,154 C50,142 52,125 64,120 L120,94 C120,80 105,66 105,42 Z"
+
+fill="#ffedd5" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+
+<circle cx="132" cy="40" r="3.5" fill="#18181b"/>
+
+<circle cx="168" cy="40" r="3.5" fill="#18181b"/>
+
+<circle cx="131" cy="39" r="1.2" fill="#ffffff"/>
+
+<circle cx="167" cy="39" r="1.2" fill="#ffffff"/>
+
+<ellipse cx="122" cy="48" rx="5.5" ry="3" fill="#fda4af"/>
+
+<ellipse cx="178" cy="48" rx="5.5" ry="3" fill="#fda4af"/>
+
+
+
+<circle cx="150" cy="58" r="20" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 4" class="mouth-pulse"/>
+
+
+
+<ellipse cx="150" cy="58" rx="15" ry="11" fill="#fb7185" stroke="#18181b" stroke-width="3"/>
+
+<path d="M141 60 Q150 67 159 60" fill="#fda4af"/>
+
+<rect x="206" y="45" width="76" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+
+<text x="244" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#18181b">1. Mouth 口腔</text>
+
+
+
+<path d="M150,69 L150,148" stroke="#18181b" stroke-width="16" stroke-linecap="round"/>
+
+<path d="M150,69 L150,148" stroke="#fdba74" stroke-width="10" stroke-linecap="round"/>
+
+<path d="M150,74 L150,144" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+
+<rect x="206" y="96" width="88" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+
+<text x="250" y="111" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181b">2. Esophagus 食道</text>
+
+
+
+<path d="M100,152 Q140,138 154,162 Q128,186 98,172 Z" fill="#ea580c" stroke="#18181b" stroke-width="3"/>
+
+<circle cx="134" cy="176" r="7.5" fill="#4ade80" stroke="#18181b" stroke-width="2.5"/>
+
+<rect x="8" y="148" width="84" height="22" rx="11" fill="#fed7aa" stroke="#18181b" stroke-width="2"/>
+
+<text x="50" y="163" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">Liver/Bile 肝膽</text>
+
+
+
+<path d="M150,146 C184,144 196,184 166,202 C144,212 130,186 150,146 Z"
+
+fill="#f472b6" stroke="#18181b" stroke-width="3"/>
+
+<circle cx="161" cy="173" r="2.2" fill="#18181b"/>
+
+<circle cx="173" cy="173" r="2.2" fill="#18181b"/>
+
+<path d="M165 178 Q167 181 169 178" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
+
+<circle cx="156" cy="190" r="3" fill="#fde047" class="acid-bubble"/>
+
+<circle cx="172" cy="192" r="2.5" fill="#ffffff" class="acid-bubble" style="animation-delay:0.6s;"/>
+
+
+
+<rect x="204" y="164" width="88" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+
+<text x="248" y="179" text-anchor="middle" font-size="10.5" font-weight="800" fill="#18181b">3. Stomach 胃部</text>
+
+
+
+<path d="M108,306 L108,228 L192,228 L192,308 L150,328"
+
+fill="none" stroke="#18181b" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+
+<path d="M108,306 L108,228 L192,228 L192,308 L150,328"
+
+fill="none" stroke="#34d399" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+
+<rect x="204" y="274" width="90" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+
+<text x="249" y="289" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">5. Large Int. 大腸</text>
+
+
+
+<path d="M126,248 Q174,248 150,264 Q126,280 174,280 Q150,296 128,296"
+
+fill="none" stroke="#18181b" stroke-width="15" stroke-linecap="round"/>
+
+<path d="M126,248 Q174,248 150,264 Q126,280 174,280 Q150,296 128,296"
+
+fill="none" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
+
+<rect x="6" y="258" width="90" height="22" rx="11" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+
+<text x="51" y="273" text-anchor="middle" font-size="10" font-weight="800" fill="#18181b">4. Small Int. 小腸</text>
+
+
+
+<g id="food-bolus-group" transform="translate(150, 58)" style="opacity: 0;">
+
+<circle id="bolus-circle" cx="0" cy="0" r="13" fill="#f59e0b" stroke="#18181b" stroke-width="2.5"/>
+
+<text id="bolus-emoji" x="0" y="5" text-anchor="middle" font-size="14">🍞</text>
+
+</g>
+
+</svg>
+
+
+
+<div
+
+id="poop-finale-overlay"
+
+class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center hidden"
+
+>
+
+<div id="poop-emoji-actor" class="absolute top-3/4 left-1/2 flex flex-col items-center">
+
+<span class="text-6xl drop-shadow-[0_6px_12px_rgba(0,0,0,0.3)]">💩</span>
+
+<span class="bg-yellow-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold whitespace-nowrap mt-1">
+
+Bye-bye Waste! 順利排出！✨
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- RIGHT PANEL: Bilingual Step-by-Step Readout -->
+
+<div class="lg:col-span-5 bg-zinc-50 border-[2.5px] border-zinc-900 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-[4px_4px_0px_#18181b]">
+
+<div>
+
+<div class="flex items-center justify-between gap-2 mb-3">
+
+<span id="sim-step-badge" class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-3.5 py-1 text-xs sm:text-sm font-display font-bold text-zinc-900">
+
+Ready 準備出發
+
+</span>
+
+<span id="sim-food-tag" class="text-xs font-bold text-zinc-500">
+
+Select a food item ←
+
+</span>
+
+</div>
+
+
+
+<h3 id="sim-step-title" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 leading-snug mb-1">
+
+Watch Food Travel Through Your Body!
+
+</h3>
+
+<p id="sim-step-zh-title" class="font-bold text-base sm:text-lg text-emerald-700 mb-3">
+
+看看食物如何在體內消化與吸收！
+
+</p>
+
+
+
+<div class="bg-white border-2 border-zinc-900 rounded-xl p-4 space-y-2.5">
+
+<p id="sim-step-desc-en" class="text-zinc-800 font-medium text-sm sm:text-base leading-relaxed">
+
+Choose <strong>Bread 🍞</strong>, <strong>Steak 🥩</strong>, or <strong>Avocado 🥑</strong> on the left to watch enzymes break down nutrients step-by-step—all the way to the finale!
+
+</p>
+
+<p id="sim-step-desc-zh" class="text-zinc-600 font-medium text-sm leading-relaxed border-t border-dashed border-zinc-200 pt-2.5">
+
+請在左側選擇<strong>麵包 🍞</strong>、<strong>牛排 🥩</strong>或<strong>牛油果 🥑</strong>，觀察消化酵素如何一步步分解營養，直到最後排出體外！
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="mt-6 pt-4 border-t-2 border-zinc-200">
+
+<div class="flex items-center justify-between text-xs font-bold text-zinc-500 mb-2">
+
+<span>Digestion Progress 消化進度</span>
+
+<span id="sim-step-counter">0 / 5</span>
+
+</div>
+
+<div class="grid grid-cols-5 gap-2">
+
+<button type="button" onclick="jumpToStep(0)" id="sim-dot-0" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
+
+1 👄
+
+</button>
+
+<button type="button" onclick="jumpToStep(1)" id="sim-dot-1" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
+
+2 🛝
+
+</button>
+
+<button type="button" onclick="jumpToStep(2)" id="sim-dot-2" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
+
+3 🫧
+
+</button>
+
+<button type="button" onclick="jumpToStep(3)" id="sim-dot-3" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
+
+4 ✨
+
+</button>
+
+<button type="button" onclick="jumpToStep(4)" id="sim-dot-4" class="h-10 rounded-xl border-2 border-zinc-900 bg-white font-display font-bold text-sm transition-all">
+
+5 💩
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ==================== 5. ABOUT & FOOTER ==================== -->
+
+<footer id="about" class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-12">
+
+<div class="brutal-card bg-zinc-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+
+<div>
+
+<div class="inline-flex items-center gap-2 bg-yellow-300 text-zinc-900 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">
+
+🧪 About Digest Lab • 關於消化實驗室
+
+</div>
+
+<h3 class="font-display text-xl sm:text-2xl font-bold">
+
+Community Digestive Health Promotion Project
+
+</h3>
+
+<p class="text-zinc-300 text-sm mt-1 max-w-2xl">
+
+PBL <strong>ASD3018 Human Physiology</strong>
+
+</p>
+
+<p class="text-zinc-300 text-sm mt-1 max-w-2xl">
+
+26/27 AS114216 Higher Diploma in Dispensing Studies
+
+</p>
+
+</div>
+
+<a href="#home" class="brutal-btn bg-white text-zinc-900 px-5 py-2.5 text-sm shrink-0">
+
+↑ Back to Top 回到頂部
+
+</a>
+
+</div>
+
+</footer>
+
+
+
+<!-- ==================== ORIGINAL DISEASE INFO POPUP MODAL ==================== -->
+
+<div id="disease-modal" class="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+
+<div class="brutal-card bg-white max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+
+<button
+
+type="button"
+
+onclick="closeDiseaseModal()"
+
+class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-200 border-2 border-zinc-900 font-bold flex items-center justify-center hover:bg-rose-300"
+
+aria-label="Close modal"
+
+>
+
+✕
+
+</button>
+
+<div id="disease-modal-icon" class="text-4xl mb-2">🔥</div>
+
+<span id="disease-modal-badge" class="inline-block bg-yellow-300 border border-zinc-900 rounded-full px-3 py-0.5 text-xs font-bold mb-2">
+
+Disease 01 • Stomach
+
+</span>
+
+<h3 id="disease-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mb-3">
+
+Gastric Ulcer 胃潰瘍
+
+</h3>
+
+<div class="space-y-3 text-sm sm:text-base text-zinc-700">
+
+<div>
+
+<div class="font-display font-bold text-zinc-900 text-xs uppercase tracking-wider mb-1">
+
+🩺 How It Affects the Body / 疾病影響
+
+</div>
+
+<p id="disease-modal-patho" class="text-sm text-zinc-700 leading-relaxed"></p>
+
+</div>
+
+
+
+<div class="bg-emerald-50 border-2 border-zinc-900 rounded-xl p-3.5">
+
+<div id="disease-modal-drug-header" class="font-display font-bold text-emerald-900 text-sm uppercase">
+
+💊 Drug to help: Omeprazole
+
+</div>
+
+<p id="disease-modal-med" class="text-sm text-zinc-800 mt-1 leading-relaxed"></p>
+
+</div>
+
+
+
+<div class="bg-amber-50 border-2 border-zinc-900 rounded-xl p-3.5">
+
+<div class="font-display font-bold text-amber-900 text-sm uppercase">
+
+📋 Medication Administration / 服藥指引
+
+</div>
+
+<ul id="disease-modal-usage" class="list-disc list-inside text-sm font-semibold text-zinc-800 mt-1.5 space-y-1"></ul>
+
+</div>
+
+</div>
+
+<div class="mt-6 flex justify-end">
+
+<button type="button" onclick="closeDiseaseModal()" class="brutal-btn bg-yellow-300 px-5 py-2 text-sm">
+
+Got it! 明白了 ✓
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script src="main.js"></script>
+
 </body>
+
 </html>

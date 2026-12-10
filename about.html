@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>About Us • Group 9 | Digest Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./ASSET/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./ASSET/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./ASSET/favicon-16x16.png">
+  <link rel="shortcut icon" href="./ASSET/favicon-32x32.png" type="image/x-icon" />
+</head>
+<body class="antialiased selection:bg-emerald-300 selection:text-zinc-900">
+
+  <!-- ==================== 1. STICKY TOP HEADER ==================== -->
+  <div id="sticky-top-header">
+    <nav class="relative z-30 bg-[#fbf9f5] border-b-[2.5px] border-zinc-900 px-4 sm:px-8 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <a href="main.html#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-yellow-300 border-[2.5px] border-zinc-900 shadow-[3px_3px_0px_#18181b] flex items-center justify-center overflow-hidden group-hover:rotate-6 transition-transform">
+            <img src="./ASSET/apple-touch-icon.png" alt="Digest Lab icon" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 block leading-none">
+              Digest Lab
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              消化實驗室 • Gut Health
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="flex items-center flex-wrap gap-1.5 sm:gap-3">
+          <a href="main.html#home" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-yellow-300 border-2 border-transparent hover:border-zinc-900 transition-all">
+            Home
+          </a>
+          <a href="about.html" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base bg-emerald-300 border-[2px] border-zinc-900 shadow-[2px_2px_0px_#18181b] transition-all">
+            About
+          </a>
+          <a href="main.html#organ-explorer" class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base hover:bg-sky-200 border-2 border-transparent hover:border-zinc-900 transition-all">
+            How It Works
+          </a>
+
+          <!-- Disease Dropdown -->
+          <div class="relative dropdown-group" id="disease-dropdown">
+            <button
+              type="button"
+              onclick="toggleDiseaseDropdown()"
+              class="px-3.5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base bg-rose-200 border-[2px] border-zinc-900 shadow-[2px_2px_0px_#18181b] hover:bg-rose-300 flex items-center gap-1.5 transition-all"
+              aria-expanded="false"
+            >
+              <span>Disease</span>
+              <span class="text-xs">▾</span>
+            </button>
+
+            <div class="dropdown-menu fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 mt-2 sm:w-72 bg-white border-[2.5px] border-zinc-900 shadow-[6px_6px_0px_#18181b] rounded-2xl p-2">
+              <a
+                href="gu.html"
+                class="w-full text-left p-2.5 rounded-xl hover:bg-amber-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
+              >
+                <span class="text-xl mt-0.5">🔥</span>
+                <div>
+                  <div class="font-display font-bold text-sm text-zinc-900">Gastric Ulcer 胃潰瘍</div>
+                  <div class="text-xs text-zinc-600">Stomach • Drug: Omeprazole</div>
+                </div>
+              </a>
+              <div class="my-1 border-t border-zinc-200"></div>
+              <a
+                href="index.html#diseases-section"
+                class="w-full text-left p-2.5 rounded-xl hover:bg-emerald-100 border-2 border-transparent hover:border-zinc-900 transition-all flex items-start gap-2.5"
+              >
+                <span class="text-xl mt-0.5">🩺</span>
+                <div>
+                  <div class="font-display font-bold text-sm text-zinc-900">Ulcerative Colitis 潰瘍性結腸炎</div>
+                  <div class="text-xs text-zinc-600">Large Intestine • Drug: Mesalazine</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mint Ticker Bar -->
+    <div class="ticker-wrap about-ticker relative z-10" aria-label="About Digest Lab & Group 9">
+      <div class="ticker-track font-bold text-xs sm:text-sm tracking-wide uppercase text-zinc-900">
+        <div class="flex items-center gap-8 px-4">
+          <span>🧬 ASD3018 HUMAN PHYSIOLOGY • AY2026/27 • AS114216 HIGHER DIPLOMA IN DISPENSING STUDIES</span>
+          <span>👥 GROUP 9 TEAM • COMMUNITY PUBLIC HEALTH EDUCATION &amp; PROMOTION PROJECT</span>
+          <span>🧪 EXPLORING HOW THE DIGESTIVE SYSTEM WORKS, RELATED DISEASES &amp; MEDICATION MECHANISMS</span>
+          <span>✨ DESIGNED FOR PUBLIC HEALTH PROMOTION • DIGEST LAB 消化實驗室</span>
+        </div>
+        <div class="flex items-center gap-8 px-4" aria-hidden="true">
+          <span>🧬 ASD3018 HUMAN PHYSIOLOGY • AY2026/27 • AS114216 HIGHER DIPLOMA IN DISPENSING STUDIES</span>
+          <span>👥 GROUP 9 TEAM • COMMUNITY PUBLIC HEALTH EDUCATION &amp; PROMOTION PROJECT</span>
+          <span>🧪 EXPLORING HOW THE DIGESTIVE SYSTEM WORKS, RELATED DISEASES &amp; MEDICATION MECHANISMS</span>
+          <span>✨ DESIGNED FOR PUBLIC HEALTH PROMOTION • DIGEST LAB 消化實驗室</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HERO BANNER ==================== -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-6">
+    <div class="mb-4">
+      <a href="index.html" class="brutal-btn bg-white hover:bg-yellow-200 text-zinc-900 px-4 py-1.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+        <span>← Back to Digest Lab Home</span>
+      </a>
+    </div>
+
+    <div class="brutal-card about-hero-gradient p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+      <div class="hidden sm:flex absolute top-5 left-6 w-12 h-12 rounded-2xl bg-yellow-300 border-2 border-zinc-900 rotate-[-10deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
+        🧪
+      </div>
+      <div class="hidden sm:flex absolute bottom-5 right-6 w-12 h-12 rounded-2xl bg-rose-300 border-2 border-zinc-900 rotate-[12deg] items-center justify-center text-2xl shadow-[3px_3px_0px_#18181b]">
+        🤝
+      </div>
+
+      <span class="inline-block bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] rounded-full px-4 py-1 text-xs sm:text-sm font-bold text-zinc-900 mb-4">
+        Department of Health and Life Sciences • AS114216
+      </span>
+
+      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-zinc-900 leading-tight mb-4">
+        About Digest Lab &amp; <span class="text-emerald-700">Group 9</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-zinc-700 font-medium leading-relaxed">
+        Meet the student team behind <strong>Digest Lab (消化實驗室)</strong> and learn why we built this interactive webpage for our <strong>ASD3018 Human Physiology</strong> community health promotion project.
+      </p>
+    </div>
+  </header>
+
+  <!-- ==================== 3. WHY WE BUILT THIS SITE ==================== -->
+  <section id="why-we-built" class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
+    <div class="brutal-card bg-white p-6 sm:p-10">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-yellow-300 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
+          Our Mission • 製作理念
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900">
+          Why We Built Digest Lab
+        </h2>
+        <p class="text-zinc-600 text-sm sm:text-base mt-1 max-w-2xl mx-auto">
+          Created for a public health education event to make human physiology and digestive health clear, engaging, and accessible to the community.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-amber-50 border-[2.5px] border-zinc-900 rounded-2xl p-6 shadow-[4px_4px_0px_#18181b] flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-white border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-bold mb-3">
+              🎓 Academic Context
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-900 mb-3">
+              Public Health Education Event
+            </h3>
+            <p class="text-sm text-zinc-700 leading-relaxed mb-4">
+              As part of our <strong>ASD3018 Human Physiology</strong> Problem-Based Learning (PBL) project in the <strong>Higher Diploma in Dispensing Studies (AS114216)</strong>, we acted as project officers organizing a community health promotion showcase.
+            </p>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              Instead of a static poster alone, we designed an interactive webpage so visitors can explore digestive organs, follow how food is broken down, and understand how common digestive conditions and medications work.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t-2 border-dashed border-zinc-300 text-xs font-bold text-zinc-700 space-y-1">
+            <div>• Academic Year: AY2026/27</div>
+            <div>• Department of Health and Life Sciences</div>
+            <div>• Module: ASD3018 Human Physiology</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div class="brutal-card bg-sky-50 p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-sky-300 border-2 border-zinc-900 flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-[2px_2px_0px_#18181b]">
+              01
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-zinc-900">
+                How Does the Digestive System Work in the Human Body?
+              </h4>
+              <p class="text-sm text-zinc-700 mt-1">
+                Visualized through our interactive <strong>Organ Bubble Explorer</strong> and <strong>Road of the Food</strong> step-by-step digestion simulator.
+              </p>
+            </div>
+          </div>
+
+          <div class="brutal-card bg-rose-50 p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-rose-300 border-2 border-zinc-900 flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-[2px_2px_0px_#18181b]">
+              02
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-zinc-900">
+                How Do Diseases Affect Normal Digestive Function?
+              </h4>
+              <p class="text-sm text-zinc-700 mt-1">
+                Explored in our dedicated clinical spotlight pages covering <strong>Gastric Ulcer</strong> and <strong>Ulcerative Colitis</strong>, including causes, symptoms, and warning signs.
+              </p>
+            </div>
+          </div>
+
+          <div class="brutal-card bg-emerald-50 p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-300 border-2 border-zinc-900 flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-[2px_2px_0px_#18181b]">
+              03
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-zinc-900">
+                How Can Drugs Help Restore Normal Physiological Function?
+              </h4>
+              <p class="text-sm text-zinc-700 mt-1">
+                Connecting our Dispensing Studies training with physiology by illustrating how targeted drugs like <strong>Omeprazole</strong> and <strong>Mesalazine</strong> act in the body.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. GROUP 9 TEAM MEMBERS & RESPONSIBILITIES ==================== -->
+  <section id="team-group-9" class="max-w-6xl mx-auto px-4 sm:px-8 py-8">
+    <div class="text-center mb-8">
+      <span class="inline-block bg-emerald-200 border-2 border-zinc-900 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-2">
+        Team Directory • 小組成員分工
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900">
+        Meet Group 9!
+      </h2>
+      <p class="text-zinc-600 text-sm sm:text-base mt-1.5 max-w-2xl mx-auto">
+        Each member took charge of a key part of our research, content, and interactive presentation.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Member 1: FU Tin Ngok Skylin -->
+      <article class="brutal-card brutal-card-hover bg-yellow-50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-yellow-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold">
+              Member 01
+            </span>
+            <span class="text-xs font-bold text-zinc-600">Group 9</span>
+          </div>
+
+          <div class="member-photo-frame w-32 h-32 mx-auto mb-4 rounded-3xl bg-white border-[2.5px] border-zinc-900 shadow-[4px_4px_0px_#18181b] overflow-hidden relative flex items-center justify-center">
+            <img
+              src="./ASSET/member1.jpg"
+              alt="FU Tin Ngok Skylin"
+              class="member-photo w-full h-full object-cover"
+            />
+            <div class="photo-placeholder hidden w-full h-full flex-col items-center justify-center bg-yellow-100 text-zinc-700 p-2 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[10px] font-bold uppercase">Add Photo<br>member1.jpg</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+            FU Tin Ngok Skylin
+          </h3>
+
+          <div class="mt-4 bg-white border-2 border-zinc-900 rounded-2xl p-3.5 shadow-[3px_3px_0px_#18181b]">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-amber-800 mb-1">
+              📋 Assigned Tasks / 負責工作
+            </div>
+            <p class="text-sm text-zinc-800 font-medium leading-relaxed">
+              Website architecture, Normal digestive system physiology, organ functions &amp; digestion process
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Member 2: Heung Lai Yi -->
+      <article class="brutal-card brutal-card-hover bg-rose-50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-rose-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold">
+              Member 02
+            </span>
+            <span class="text-xs font-bold text-zinc-600">Group 9</span>
+          </div>
+
+          <div class="member-photo-frame w-32 h-32 mx-auto mb-4 rounded-3xl bg-white border-[2.5px] border-zinc-900 shadow-[4px_4px_0px_#18181b] overflow-hidden relative flex items-center justify-center">
+            <img
+              src="./ASSET/member2.jpg"
+              alt="Heung Lai Yi"
+              class="member-photo w-full h-full object-cover"
+            />
+            <div class="photo-placeholder hidden w-full h-full flex-col items-center justify-center bg-rose-100 text-zinc-700 p-2 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[10px] font-bold uppercase">Add Photo<br>member2.jpg</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+            Heung Lai Yi
+          </h3>
+
+          <div class="mt-4 bg-white border-2 border-zinc-900 rounded-2xl p-3.5 shadow-[3px_3px_0px_#18181b]">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-rose-800 mb-1">
+              📋 Assigned Tasks / 負責工作
+            </div>
+            <p class="text-sm text-zinc-800 font-medium leading-relaxed">
+              Group Leader, Ulcerative Colitis disease mechanism, symptoms &amp; Mesalazine pharmacology
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Member 3: Ho Hing Yi -->
+      <article class="brutal-card brutal-card-hover bg-sky-50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-sky-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold">
+              Member 03
+            </span>
+            <span class="text-xs font-bold text-zinc-600">Group 9</span>
+          </div>
+
+          <div class="member-photo-frame w-32 h-32 mx-auto mb-4 rounded-3xl bg-white border-[2.5px] border-zinc-900 shadow-[4px_4px_0px_#18181b] overflow-hidden relative flex items-center justify-center">
+            <img
+              src="./ASSET/member3.jpg"
+              alt="Ho Hing Yi"
+              class="member-photo w-full h-full object-cover"
+            />
+            <div class="photo-placeholder hidden w-full h-full flex-col items-center justify-center bg-sky-100 text-zinc-700 p-2 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[10px] font-bold uppercase">Add Photo<br>member3.jpg</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+            Ho Hing Yi
+          </h3>
+
+          <div class="mt-4 bg-white border-2 border-zinc-900 rounded-2xl p-3.5 shadow-[3px_3px_0px_#18181b]">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-sky-800 mb-1">
+              📋 Assigned Tasks / 負責工作
+            </div>
+            <p class="text-sm text-zinc-800 font-medium leading-relaxed">
+              Checker, Symptoms Gastric Ulcer pathophysiology, symptoms &amp; Omeprazole mechanism research
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Member 4: HO SZE LOK -->
+      <article class="brutal-card brutal-card-hover bg-emerald-50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-emerald-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold">
+              Member 04
+            </span>
+            <span class="text-xs font-bold text-zinc-600">Group 9</span>
+          </div>
+
+          <div class="member-photo-frame w-32 h-32 mx-auto mb-4 rounded-3xl bg-white border-[2.5px] border-zinc-900 shadow-[4px_4px_0px_#18181b] overflow-hidden relative flex items-center justify-center">
+            <img
+              src="./ASSET/member4.jpg"
+              alt="HO SZE LOK"
+              class="member-photo w-full h-full object-cover"
+            />
+            <div class="photo-placeholder hidden w-full h-full flex-col items-center justify-center bg-emerald-100 text-zinc-700 p-2 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[10px] font-bold uppercase">Add Photo<br>member4.jpg</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+            HO SZE LOK
+          </h3>
+
+          <div class="mt-4 bg-white border-2 border-zinc-900 rounded-2xl p-3.5 shadow-[3px_3px_0px_#18181b]">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-emerald-800 mb-1">
+              📋 Assigned Tasks / 負責工作
+            </div>
+            <p class="text-sm text-zinc-800 font-medium leading-relaxed">
+              Checker, Symptoms Gastric Ulcer pathophysiology, symptoms &amp; Omeprazole mechanism research
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Member 5: FU JIANPENG -->
+      <article class="brutal-card brutal-card-hover bg-purple-50 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-purple-300 border-2 border-zinc-900 rounded-full px-3 py-0.5 text-xs font-display font-bold">
+              Member 05
+            </span>
+            <span class="text-xs font-bold text-zinc-600">Group 9</span>
+          </div>
+
+          <div class="member-photo-frame w-32 h-32 mx-auto mb-4 rounded-3xl bg-white border-[2.5px] border-zinc-900 shadow-[4px_4px_0px_#18181b] overflow-hidden relative flex items-center justify-center">
+            <img
+              src="./ASSET/member5.jpg"
+              alt="FU JIANPENG"
+              class="member-photo w-full h-full object-cover"
+            />
+            <div class="photo-placeholder hidden w-full h-full flex-col items-center justify-center bg-purple-100 text-zinc-700 p-2 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[10px] font-bold uppercase">Add Photo<br>member5.jpg</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-zinc-900 text-center">
+            FU JIAN PENG
+        </h3>
+
+          <div class="mt-4 bg-white border-2 border-zinc-900 rounded-2xl p-3.5 shadow-[3px_3px_0px_#18181b]">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-emerald-800 mb-1">
+              📋 Assigned Tasks / 負責工作
+            </div>
+            <p class="text-sm text-zinc-800 font-medium leading-relaxed">
+              Checker, Ulcerative Colitis disease mechanism, symptoms &amp; Mesalazine pharmacology
+            </p>
+          </div>
+        </div>
+      </article>
